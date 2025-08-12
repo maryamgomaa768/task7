@@ -1,0 +1,906 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Apartment Real Estate</title>
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fafafa;
+      color: #222;
+      line-height: 1.5;
+      font-size: 16px;
+    }
+    a {
+      color: #e9b700;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: #c59900;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    .container {
+      width: min(1200px, 90%);
+      margin: 0 auto;
+    }
+    h1, h2, h3, h4 {
+      font-weight: 700;
+      color: #111;
+      letter-spacing: 0.02em;
+    }
+
+    /* Header & nav */
+    header {
+      background: white;
+      border-bottom: 1px solid #ddd;
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+    .logo {
+      font-size: 1.25rem;
+      color: #222;
+      user-select: none;
+      font-style: italic;
+      letter-spacing: 0.1em;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      font-weight: 600;
+    }
+    nav ul li {
+      cursor: pointer;
+      color: #555;
+      font-size: 0.9rem;
+    }
+    nav ul li:hover {
+      color: #e9b700;
+    }
+    .btn-primary {
+      background-color: #ffcc00;
+      color: #111;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      background-color: #d1a800;
+      color: #000;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      margin: 3rem 0 4rem 0;
+      gap: 3rem;
+    }
+    .hero-text {
+      flex: 1;
+    }
+    .hero-text h1 {
+      font-size: 2.25rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      max-width: 380px;
+    }
+    .search-wrapper {
+      position: relative;
+      max-width: 350px;
+      margin-top: 1rem;
+    }
+    .search-wrapper input {
+      width: 100%;
+      padding: 12px 140px 12px 20px;
+      border: 1.8px solid #dedede;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #444;
+    }
+    .search-wrapper button {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      background-color: #e9b700;
+      color: #222;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 1.8rem;
+      border-radius: 0 4px 4px 0;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    }
+    .search-wrapper button:hover {
+      background-color: #c59900;
+    }
+    .hero-image-wrapper {
+      flex: 1;
+      background: #c7dff9;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px #c0d9ff88;
+      overflow: hidden;
+      position: relative;
+      min-height: 290px;
+    }
+    .hero-image-wrapper img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .contact-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #ffcc00;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 0 0 12px 12px;
+      color: #222;
+      user-select: none;
+    }
+    .contact-bar span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .contact-bar svg {
+      height: 18px;
+      width: 18px;
+      fill: #222;
+    }
+    /* Statistics Section */
+    section.stats {
+      margin: 5rem 0;
+      text-align: center;
+    }
+    section.stats > .container {
+      display: flex;
+      gap: 4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    section.stats .stats-text {
+      flex: 2;
+      max-width: 520px;
+      text-align: left;
+      color: #333;
+      font-weight: 400;
+      padding: 0 1rem;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    section.stats .stats-numbers {
+      flex: 3;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+      gap: 2rem;
+      max-width: 600px;
+      padding: 0 1rem;
+    }
+    .stat-box {
+      background: white;
+      padding: 2rem 0;
+      box-shadow: 0 2px 10px #ddd;
+      border-radius: 8px;
+      font-weight: 700;
+      color: #e9b700;
+      font-size: 1.7rem;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      letter-spacing: 0.03em;
+      transition: background-color 0.3s ease;
+      cursor: default;
+    }
+    .stat-box span {
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #222;
+      user-select: text;
+    }
+
+    /* Apartments Section */
+    section.apartments {
+      margin-bottom: 5rem;
+    }
+    section.apartments > h2 {
+      margin-bottom: 1.25rem;
+      color: #222;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      max-width: 340px;
+    }
+    .apt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .apt-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px #ddd;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.3s ease;
+    }
+    .apt-card:hover {
+      box-shadow: 0 10px 25px #e9b700aa;
+    }
+    .apt-image {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      transition: transform 0.4s ease;
+    }
+    .apt-card:hover .apt-image img {
+      transform: scale(1.05);
+    }
+    .apt-content {
+      padding: 1rem 1.25rem 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .apt-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #222;
+      margin-bottom: 0.35rem;
+      min-height: 52px;
+      letter-spacing: 0.02em;
+    }
+    .apt-info {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+    .apt-price {
+      color: #e9b700;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+    }
+    /* Apartment buttons */
+    .apt-buttons {
+      margin-top: 2rem;
+      text-align: center;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .apt-buttons button {
+      background-color: #ffcc00;
+      border: none;
+      padding: 0.6rem 1.8rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.3s ease;
+    }
+    .apt-buttons button:hover {
+      background-color: #c59900;
+      color: #111;
+    }
+
+    /* How it works */
+    section.how-it-works {
+      margin-bottom: 5rem;
+      padding-top: 2rem;
+    }
+    section.how-it-works > h2 {
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+      max-width: 380px;
+      letter-spacing: 0.02em;
+    }
+    section.how-it-works > p {
+      max-width: 600px;
+      color: #555;
+      margin-bottom: 3rem;
+      font-weight: 400;
+      font-size: 1rem;
+    }
+    .how-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap: 2.5rem;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .how-card {
+      background: white;
+      padding: 2rem 1.7rem;
+      border-radius: 10px;
+      box-shadow: 0 3px 14px #ddd;
+      text-align: left;
+      user-select: none;
+    }
+    .how-card h3 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #222;
+      margin-bottom: 1rem;
+      letter-spacing: -0.04em;
+    }
+    .how-card h4 {
+      margin-bottom: 0.4rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #222;
+    }
+    .how-card p {
+      font-weight: 400;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: #555;
+      margin-bottom: 1.7rem;
+    }
+    .how-card a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #e9b700;
+      letter-spacing: 0.02em;
+    }
+    .how-card a:hover {
+      color: #c59900;
+      text-decoration: underline;
+    }
+
+    /* Services */
+    section.services {
+      display: flex;
+      gap: 3rem;
+      margin-bottom: 5rem;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .services-image {
+      flex: 1 1 320px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px #ddd;
+      overflow: hidden;
+      max-height: 440px;
+      min-width: 300px;
+    }
+
+    .services-text {
+      flex: 1.4 1 480px;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .services-text h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+      letter-spacing: 0.02em;
+    }
+    .service-item {
+      margin-bottom: 1.8rem;
+    }
+    .service-item h3 {
+      margin-bottom: 0.3rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 1.1rem;
+      color: #222;
+    }
+    .service-item p {
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: #555;
+    }
+
+    /* Agents */
+    section.agents {
+      margin-bottom: 4rem;
+    }
+    section.agents > .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    section.agents > h2 {
+      font-weight: 600;
+      font-size: 1.4rem;
+      margin-bottom: 0.7rem;
+    }
+    section.agents p {
+      color: #555;
+      font-weight: 400;
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      max-width: 680px;
+    }
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap: 2.4rem;
+    }
+    .agent-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px #ddd;
+      overflow: hidden;
+      text-align: center;
+      cursor: pointer;
+      transition: box-shadow 0.3s ease;
+    }
+    .agent-card:hover {
+      box-shadow: 0 10px 30px #e9b700aa;
+    }
+    .agent-card img {
+      border-radius: 0 0 12px 12px;
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+    }
+    .agent-info {
+      padding: 1.3rem 1rem 1.4rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #222;
+      letter-spacing: 0.02em;
+    }
+    .agent-position {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #e9b700;
+      margin-top: 0.25rem;
+      margin-bottom: 0.8rem;
+    }
+    .agent-socials {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #777;
+      display: flex;
+      justify-content: center;
+      gap: 1.7rem;
+    }
+    .agent-socials a {
+      color: #999;
+      font-weight: 800;
+      transition: color 0.3s ease;
+    }
+    .agent-socials a:hover {
+      color: #e9b700;
+    }
+
+    /* Ads Section */
+    section.ads {
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      justify-content: center;
+    }
+    .ad-item {
+      flex: 1 1 320px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px #ddd;
+      overflow: hidden;
+      position: relative;
+      max-width: 520px;
+      font-weight: 400;
+      display: flex;
+      flex-direction: column;
+    }
+    .ad-item img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 12px 12px 0 0;
+    }
+    .ad-info {
+      padding: 1.7rem 1.9rem 2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .ad-info p {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.4;
+      min-height: 85px;
+    }
+    .ad-location {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: #ffcc00;
+      color: #222;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 18px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+      box-shadow: 0 2px 7px #d1a80259;
+    }
+    .ad-location svg {
+      width: 18px;
+      height: 18px;
+      fill: #222;
+    }
+    .ad-button {
+      margin-top: 1rem;
+      padding: 10px 14px;
+      max-width: 140px;
+      font-weight: 700;
+      font-size: 1rem;
+      background-color: #222;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      align-self: flex-start;
+      transition: background-color 0.3s ease;
+    }
+    .ad-button:hover {
+      background-color: #444;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #121b22;
+      color: white;
+      padding: 3rem 1rem 2.6rem;
+      font-weight: 400;
+      user-select: none;
+      font-size: 0.9rem;
+    }
+    footer .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      justify-content: space-between;
+      align-items: flex-start;
+      color: #cfcfcf;
+    }
+    footer h3 {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #fff;
+      font-size: 1.1rem;
+    }
+    footer p, footer a {
+      color: #cfcfcf;
+      font-weight: 400;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      user-select: text;
+    }
+    footer a:hover {
+      color: #e9b700;
+    }
+    footer .footer-columns {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      flex: 4 1 670px;
+    }
+    .footer-col {
+      min-width: 130px;
+    }
+    footer .footer-logo {
+      font-weight: 700;
+      font-style: italic;
+      font-size: 1.25rem;
+      flex: 1 1 200px;
+      color: white;
+      user-select: none;
+      letter-spacing: 0.1em;
+    }
+    .footer-newsletter {
+      display: flex;
+      max-width: 320px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1.8px solid #777;
+      background: #202a35;
+    }
+    .footer-newsletter input {
+      flex: 1;
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 14px 18px;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .footer-newsletter input::placeholder {
+      color: #afaeb3;
+      font-weight: 400;
+    }
+    .footer-newsletter button {
+      background-color: #e9b700;
+      border: none;
+      padding: 0 1.9rem;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #222;
+      transition: background-color 0.25s ease;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+    .footer-newsletter button:hover {
+      background-color: #c59900;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .hero-text h1 {
+        font-size: 1.75rem;
+        max-width: 100%;
+      }
+      section.services {
+        flex-direction: column;
+      }
+      .services-image, .services-text {
+        max-width: 100%;
+      }
+      footer .container {
+        flex-direction: column;
+        gap: 2rem;
+        align-items: flex-start;
+      }
+      footer .footer-columns {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+    }
+    @media (max-width: 400px) {
+      nav ul {
+        gap: 1rem;
+        font-size: 0.85rem;
+      }
+      footer .footer-newsletter {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="container" aria-label="Primary navigation header">
+    <div class="logo" aria-label="Luxestate logo">luxestate</div>
+    <nav aria-label="Primary website navigation">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Apartments</a></li>
+        <li><a href="#">Agents</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="btn-primary" aria-label="Log in to your account">Log In</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero container" aria-label="Find your new modern apartment">
+    <div class="hero-text">
+      <h1>Find Your New Modern Apartment</h1>
+      <form class="search-wrapper" role="search" aria-label="Apartment search form">
+        <input type="search" placeholder="Enter Location" aria-label="Search for location" />
+        <button type="submit" aria-label="Search apartments in entered location">Search</button>
+      </form>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Statistics -->
+  <section class="stats" aria-labelledby="stats-header">
+    <div class="container">
+      <div class="stats-text">
+        <h2 id="stats-header">Our's Company Statistics</h2>
+        <p>
+          Luxestate has been a leader in real estate for over a decade, proudly delivering exceptional apartments and services. 
+          We strive to make finding your ideal apartment effortless and enjoyable. Our extensive listings span across major cities, ensuring you the perfect home.
+        </p>
+      </div>
+      <div class="stats-numbers" role="list" aria-label="Company statistics numbers">
+        <div class="stat-box" role="listitem" aria-label="748 Apartments">
+          748
+          <span>Apartments</span>
+        </div>
+        <div class="stat-box" role="listitem" aria-label="3854 Clients">
+          3854
+          <span>Clients</span>
+        </div>
+        <div class="stat-box" role="listitem" aria-label="24 Buildings">
+          24
+          <span>Buildings</span>
+        </div>
+        <div class="stat-box" role="listitem" aria-label="14 Awards">
+          14
+          <span>Awards</span>
+        </div>
+      </div>
+    </div>
+  </section>
+>
+
+  <!-- How it works -->
+  <section class="how-it-works container" aria-label="How it works section">
+    <h2>How it works?</h2>
+    <p>Our process is simple and transparent. We ensure you have all the information and support you need to find and secure your perfect apartment.</p>
+    <div class="how-cards">
+      <div class="how-card" tabindex="0" aria-labelledby="how1-title" role="region">
+        <h3 id="how1-title">01</h3>
+        <h4>Find Your Location</h4>
+        <p>Search for apartments in your desired location with our extensive database of listings.</p>
+        <a href="#" aria-label="Learn more about finding location">Learn More</a>
+      </div>
+      <div class="how-card" tabindex="0" aria-labelledby="how2-title" role="region">
+        <h3 id="how2-title">02</h3>
+        <h4>Find Apartment</h4>
+        <p>Explore apartments that match your preferences and schedule viewings to find your next home.</p>
+        <a href="#" aria-label="Learn more about finding apartment">Learn More</a>
+      </div>
+      <div class="how-card" tabindex="0" aria-labelledby="how3-title" role="region">
+        <h3 id="how3-title">03</h3>
+        <h4>Make Contract</h4>
+        <p>Complete the rental agreement easily with our trusted contracts and expert guidance.</p>
+        <a href="#" aria-label="Learn more about making contract">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services container" aria-label="Services offered">
+    <div class="services-image" aria-hidden="true">
+     
+    <div class="services-text">
+      <h2>Services</h2>
+      <section class="service-item" tabindex="0" aria-label="Renting service">
+        <h3>Renting</h3>
+        <p>We provide the best rental listings with detailed descriptions and 3D walkthroughs, ensuring you find a home that fits your lifestyle.</p>
+      </section>
+      <section class="service-item" tabindex="0" aria-label="Selling service">
+        <h3>Selling</h3>
+        <p>Our selling solutions include expert valuation, professional marketing, and quick sales to get the best value for your property.</p>
+      </section>
+      <section class="service-item" tabindex="0" aria-label="Building service">
+        <h3>Building</h3>
+        <p>We partner with trusted builders to offer quality construction services for new apartments and renovations.</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- Meet Our Agents -->
+  <section class="agents container" aria-label="Meet our real estate agents">
+    <h2>Meet Our Agents</h2>
+    <p>Our expert agents are here to help you find the perfect apartment suited to your needs and budget.</p>
+    <div class="agents-grid">
+        <div class="agent-position">Senior Agent</div>
+        <div class="agent-socials" aria-label="Social media links for Lily Smith">
+        
+    </div>
+  </section>
+
+  <!-- Ads Section -->
+  <section class="ads container" aria-label="Super awesome ads">
+    <article class="ad-item" tabindex="0" aria-label="Super awesome ad with Melbourne city location">
+      <img src="https://placehold.co/520x300?text=Melbourne+Skyscraper+Ad&font=montserrat" alt="Blue skyscraper buildings in Melbourne city with bright sky" onerror="this.onerror=null;this.src='https://placehold.co/520x300?text=Image+Unavailable+Skyscraper'" />
+      <div class="ad-location" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a8 8 0 0 1 8 8c0 7-8 12-8 12S4 17 4 10a8 8 0 0 1 8-8zM9.5 11.5a2.5 2.5 0 1 0 3-3 2.5 2.5 0 0 0-3 3z"/></svg>
+        Melbourne, Australia
+      </div>
+      <div class="ad-info">
+        <p>This exclusive apartment offers breathtaking city views and modern amenities in the heart of Melbourne.</p>
+      </div>
+    </article>
+    <article class="ad-item" tabindex="0" aria-label="Super awesome ad with tall residential building">
+      <img src="https://placehold.co/520x300?text=Modern+White+Apartment+Ad&font=montserrat" alt="Modern white residential building with multiple balconies and clear sky" onerror="this.onerror=null;this.src='https://placehold.co/520x300?text=Image+Unavailable+Building'" />
+      <div class="ad-location" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a8 8 0 0 1 8 8c0 7-8 12-8 12S4 17 4 10a8 8 0 0 1 8-8zM9.5 11.5a2.5 2.5 0 1 0 3-3 2.5 2.5 0 0 0-3 3z"/></svg>
+        Melbourne, Australia
+      </div>
+      <div class="ad-info">
+        <p>Modern styled apartment with premium finishes and spacious interiors available for immediate move-in.</p>
+      </div>
+    </article>
+    <article class="ad-item" tabindex="0" aria-label="Super awesome ad with twin skyscraper towers">
+      <img src="https://placehold.co/520x300?text=Twin+Skyscrapers+Ad&font=montserrat" alt="Two tall modern skyscraper towers against a clear blue sky background" onerror="this.onerror=null;this.src='https://placehold.co/520x300?text=Image+Unavailable+Twin+Towers'" />
+      <div class="ad-info" style="padding-top:1rem;">
+        <p>Creatively designed apartment complex with rooftop amenities and prime city location.</p>
+        <button class="ad-button" aria-label="View details of super awesome ad">View Details</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- FOOTER -->
+  <footer aria-label="Page footer">
+    <div class="container">
+      <div class="footer-logo" aria-label="Luxestate brand logo">luxestate</div>
+      <form class="footer-newsletter" aria-label="Subscribe to newsletter">
+        <input type="email" aria-label="Email address for newsletter subscription" placeholder="Subscribe to email newsletter" required />
+        <button type="submit" aria-label="Submit newsletter subscription">→</button>
+      </form>
+      <div class="footer-columns" role="list">
+        <div class="footer-col" role="listitem">
+          <h3>Company</h3>
+          <a href="#">About us</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-col" role="listitem">
+          <h3>Explore</h3>
+          <a href="#">Apartments</a>
+          <a href="#">Agents</a>
+          <a href="#">Services</a>
+          <a href="#">FAQs</a>
+        </div>
+        <div class="footer-col" role="listitem">
+          <h3>Support</h3>
+          <a href="#">Help Center</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">FAQs</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
